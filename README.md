@@ -22,8 +22,10 @@ The test suite uses the PKCS #11 2.2 API with selected later-version contracts, 
 - dual-function mechanisms (`dual.cc`)
 
 
-To build the test program on Linux or macOS, run `make`. Google Test 1.10.0 is vendored.  To run the tests against
-common Linux PKCS#11 implementations:
+To build the test program on Linux or macOS, run `make`. Google Test 1.10.0 is
+vendored. CI builds the suite and runs `make check` on both Ubuntu 24.04 and
+`ubuntu-latest`, with each runner reporting independently. To run the tests
+against common Linux PKCS#11 implementations:
 
  - Run `make test_opencryptoki` to test against an
    [OpenCryptoKi](http://sourceforge.net/projects/opencryptoki/) [installation](https://packages.debian.org/wheezy/admin/opencryptoki).
