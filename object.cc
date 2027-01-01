@@ -330,8 +330,8 @@ TEST_F(DataObjectTest, CopyDestroyObjectInvalid) {
   EXPECT_CKR(CKR_OBJECT_HANDLE_INVALID, g_fns->C_DestroyObject(session_, INVALID_OBJECT_HANDLE));
 }
 
-TEST_F(DataObjectTest, DISABLED_SetInvalidAttributeLen) {
-  CK_BBOOL bvalue;
+TEST_F(DataObjectTest, SetInvalidAttributeLen) {
+  CK_BBOOL bvalue = CK_FALSE;
   CK_ATTRIBUTE attr = {CKA_ENCRYPT, &bvalue, sizeof(bvalue)};
   // On a failed C_GetAttributeValue, the length field gets set to (CK_ULONG)-1.
   // If this accidentally gets left in place for a C_SetAttributeValue call, the
@@ -514,10 +514,8 @@ TEST_F(DataObjectTest, FindObjectInvalid) {
 
   EXPECT_CKR(CKR_SESSION_HANDLE_INVALID,
              g_fns->C_FindObjectsInit(INVALID_SESSION_HANDLE, attrs, 3));
-  /* TODO: reinstate when this doesn't trigger SEGV in OpenCryptoKi
   EXPECT_CKR(CKR_ARGUMENTS_BAD,
              g_fns->C_FindObjectsInit(session_, NULL_PTR, 3));
-  */
   EXPECT_CKR_OK(g_fns->C_FindObjectsInit(session_, attrs, 3));
 
   EXPECT_CKR(CKR_SESSION_HANDLE_INVALID,

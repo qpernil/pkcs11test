@@ -477,12 +477,9 @@ TEST_P(SecretKeyTest, EncryptInvalidIV) {
   EXPECT_CKR(CKR_MECHANISM_PARAM_INVALID,
              g_fns->C_EncryptInit(session_, &mechanism, key_.handle()));
 
-  /*
-  // TODO: reinstate
   CK_MECHANISM mechanism2 = {info_.mode, NULL_PTR, (CK_ULONG)info_.blocksize};
   EXPECT_CKR(CKR_MECHANISM_PARAM_INVALID,
              g_fns->C_EncryptInit(session_, &mechanism2, key_.handle()));
-  */
 }
 
 TEST_P(SecretKeyTest, DecryptInvalidIV) {
@@ -495,12 +492,9 @@ TEST_P(SecretKeyTest, DecryptInvalidIV) {
   EXPECT_CKR(CKR_MECHANISM_PARAM_INVALID,
              g_fns->C_DecryptInit(session_, &mechanism, key_.handle()));
 
-  /*
-  // TODO: reinstate
   CK_MECHANISM mechanism2 = {info_.mode, NULL_PTR, (CK_ULONG)info_.blocksize};
   EXPECT_CKR(CKR_MECHANISM_PARAM_INVALID,
              g_fns->C_DecryptInit(session_, &mechanism2, key_.handle()));
-  */
 }
 
 TEST_P(SecretKeyTest, DecryptUpdateErrors) {

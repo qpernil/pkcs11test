@@ -79,7 +79,8 @@ attribute-policy tests use AES-128 or generic secrets. Algorithm-specific cipher
 cases retain their algorithms and report SKIPPED when unavailable. Named
 cipher-vector cases import keys and require only the advertised encryption
 operation, independently of key-generation support. IV checks
-report SKIPPED for ECB, where no IV is used. RSA fixtures use
+cover short IVs and null pointers with a nonzero IV length. ECB cases skip
+IV validation because ECB has no IV. RSA fixtures use
 1024- or 2048-bit keys; a token's key-size and security policies can further
 restrict which fixtures it supports.
 
@@ -115,7 +116,9 @@ explicit token-object creation requires a read/write session. Dedicated
 authentication and read/write object tests remain separate.
 Explicit token-object attributes are preserved. Attribute storage
 remains alive through generation, and object-search capacities count handles,
-not bytes.
+not bytes. Negative tests check that the module rejects a null search
+template with a nonzero attribute count and an unavailable length passed
+to `C_SetAttributeValue`.
 
 `PublicExponent4Bytes` supplies complete boolean attributes and tests the
 unsigned big-endian value `00 01 00 01`. RSA encryption checks ciphertext length
